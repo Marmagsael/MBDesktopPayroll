@@ -1,0 +1,13 @@
+PUBLIC xpis AS STRING, ; 
+	   xpay AS  STRING, ; 
+	   xdb as String, ; 
+	   xtrucking as String, ;  
+	   xLumpsum as string 
+	   
+xpis 		= ALLTRIM(fileloc.schemapis)
+xpay 		= ALLTRIM(fileloc.schemapay)
+xdb			= 'ipay'
+
+
+xtrucking	= ALLTRIM(fileloc.schematruc)
+xLumpSum	= ALLTRIM(fileloc.schemalumpSum)
