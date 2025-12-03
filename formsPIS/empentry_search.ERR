@@ -1,0 +1,2 @@
+REPORT FORM "pds.frx" PREVIEW TO     PRINTER PROMPT NODIALOG     FOR ALLTRIM(empnumber) =     lcempnumber
+Error in line 46 of Formset.Pis14.Cmd6.Click (record 335): Missing comma (,).
