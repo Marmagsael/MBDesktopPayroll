@@ -1,3 +1,12 @@
+**---  Route table ------------------------------------------------------------------------**
+msql = " ALTER TABLE "+xpis+".`coinfo` ADD COLUMN `EmpCnt` INTEGER UNSIGNED DEFAULT 250;"
+SQLEXEC(nconn,msql) 
+
+
+
+
+RETURN
+	
 msql = "CREATE DATABASE " + xtrucking  
 SQLEXEC(nconn,msql) 
 
