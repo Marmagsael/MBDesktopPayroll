@@ -1,3 +1,52 @@
+**---  Route table ------------------------------------------------------------------------**
+msql = " ALTER TABLE "+xpis+".`coinfo` ADD COLUMN `EmpCnt` INTEGER UNSIGNED DEFAULT 250;"
+SQLEXEC(nconn,msql) 
+
+*--- Create pay settings ----------------------------------------------------
+msql = " CREATE TABLE  " + xpay + ".settings ( " + ; 
+		 "  Id 					int unsigned NOT NULL AUTO_INCREMENT, " + ; 
+		 "  Yeartodays 			int unsigned 		DEFAULT '293', " + ; 
+		 "  Semiannualtodays 	int unsigned 		DEFAULT '148', " + ; 
+		 "  Monthtodays 		int unsigned 		DEFAULT '22', " + ; 
+		 "  SemiMonthtodays 	int unsigned 		DEFAULT '10', " + ; 
+		 "  DaysPerWeek 		int unsigned 		DEFAULT '5', " + ; 
+		 "  Daytohours 			int unsigned 		DEFAULT '8', " + ; 
+		 "  NDStart 			int unsigned 		DEFAULT '2200', " + ; 
+		 "  NDEnd 				int unsigned 		DEFAULT '600', " + ; 
+		 "  PayrollType 		char(10) 			DEFAULT 'Bi-Monthly', " + ; 
+		 "  TaxPeriodCode 		char(3) 			DEFAULT 'SM', " + ; 
+		 "  AllowedMoPrd 		int unsigned 		DEFAULT '3', " + ; 
+		 "  CoShortName 		char(15) 			DEFAULT '', " + ; 
+		 "  CoFullName 			char(80) 			DEFAULT '', " + ; 
+		 "  CoAddress 			char(160) 			DEFAULT '', " + ; 
+		 "  CoContactNos 		char(80) 			DEFAULT '', " + ; 
+		 "  RegNo 				char(25) 			DEFAULT '', " + ; 
+		 "  TIN 				char(25) 			DEFAULT '', " + ; 
+		 "  SSSNo 				char(25) 			DEFAULT '', " + ; 
+		 "  PhicNo 				char(25) 			DEFAULT '', " + ; 
+		 "  PagibigNo 			char(25) 			DEFAULT '', " + ; 
+		 "  RevTax 				char(7) NOT NULL 	DEFAULT '2023-01', " + ; 
+		 "  RevSSS 				char(7) NOT NULL 	DEFAULT '2025-01', " + ; 
+		 "  RevPHIC 			char(7) NOT NULL 	DEFAULT '2025-01', " + ; 
+		 "  RevPagibig 			char(7) NOT NULL 	DEFAULT '2019-01', " + ; 
+		 "  PRIMARY KEY (Id) ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=latin1; "
+		 
+SQLEXEC(nconn,msql) 
+
+msql = "select * from " + xpay + ".settings limit 1"
+SQLEXEC(nconn,msql,'xsettings')
+IF RECCOUNT('xsettings') < 1 
+	msql = " insert into "+xpay+".Settings (Daytohours) values (8); " 
+	SQLEXEC(nconn, msql)  
+ENDIF 
+
+
+
+		 
+
+
+RETURN
+	
 msql = "CREATE DATABASE " + xtrucking  
 SQLEXEC(nconn,msql) 
 
