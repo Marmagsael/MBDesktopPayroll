@@ -1,3 +1,14 @@
+msql = " ALTER TABLE "+xpis+".`refer` ADD COLUMN `Id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST" 
+SQLEXEC(nconn,msql)  
+SQLEXEC(nconn,'show errors','refer_error')  
+
+msql = " ALTER TABLE "+xpis+".`employ` ADD COLUMN `Id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY " 
+SQLEXEC(nconn,msql)  
+
+msql = " ALTER TABLE "+xpis+".`children` ADD COLUMN `Id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY " 
+SQLEXEC(nconn,msql)  
+
+
 *--- Allow nullable to parent's dob -------------------------------------------------
 msql = " ALTER TABLE "+xpis+".`parent` MODIFY COLUMN `dob` DATETIME DEFAULT NULL, ENGINE = InnoDB; " 
 SQLEXEC(nconn,msql)  
